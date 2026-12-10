@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the array is three by three and has one block origin. The auxiliary n = 0 case has two rows and contributes no source index.",
+      "clause": "literal-binary-arrays",
+      "conclusion": "Nat.card counts each qualifying assignment of entries to fixed positions once. Distinct matrices occupy distinct elements of the subtype.",
+      "definitions": "Fin (n + 2) indexes the rows, Fin 3 indexes the columns and Fin 2 represents the two possible entries. The subtype filters these matrices by Valid.",
+      "dependencies": "This uses the finite matrix type, the Valid predicate and cardinality of the subtype. OEIS data are corroborating values.",
+      "hypotheses": "The row and column bounds give ordinary finite arrays. An array qualifies exactly when its adjacent block traces satisfy the predicate Valid.",
+      "nonvacuity": "There are 512 possible matrices at n = 1, and every one qualifies because a single block has no distinct neighboring block.",
+      "quantifiers": "For each natural size parameter, the cardinality ranges over all functions from the given row and column indices to the binary alphabet.",
+      "scope_and_credit": "The literal binary count is the object defined by R. H. Hardin in NAME. Barker uses its normalized sequence in both later formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last legal block starts at row n−1 in zero-based indexing and ends at row n+1. At n = 1 row zero is the sole origin.",
+      "clause": "contiguous-block-trace",
+      "conclusion": "The trace in ℕ has the same value as the integer sum of the three main diagonal entries, and the possible values are zero through three.",
+      "definitions": "The submatrix row map sends each of the three local rows r to i+r. Its column map is the identity and Matrix.trace takes the main diagonal sum.",
+      "dependencies": "The definition uses Mathlib submatrix and trace with natural-valued entries and a proof of the finite row bound.",
+      "hypotheses": "The type of i guarantees i+r is a legal row when r belongs to Fin 3. Reading each Fin 2 entry by val gives the ordinary number zero or one.",
+      "nonvacuity": "In the three-by-three case the all-zero and identity matrices give traces zero and three. The trace has concrete realizations in the source alphabet.",
+      "quantifiers": "For every size and matrix, Fin n indexes each legal upper row of a contiguous block exactly once.",
+      "scope_and_credit": "This implements the ordinary contiguous block trace used in Hardin’s OEIS NAME at archived HTML line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 there is no successor pair. At n = 2 there is exactly the pair from origin zero to origin one.",
+      "clause": "adjacent-traces",
+      "conclusion": "The consequent is inequality of the two ordinary traces. Symmetry of inequality covers the opposite ordering of the same neighbors.",
+      "definitions": "The width of the array equals the width of a block, giving one block-origin column. Each geometric neighbor pair consists of consecutive row origins.",
+      "dependencies": "Valid uses the same hardinA185858_blockTrace definition for both origins and applies finite index values in the successor test.",
+      "hypotheses": "For each tested pair the antecedent is ordinary successor adjacency inside the finite row interval. This implements the nonperiodic boundary convention.",
+      "nonvacuity": "At n = 2 the all-zero matrix fails Valid, while putting a single one at the last row and last column gives successive traces zero and one.",
+      "quantifiers": "Valid quantifies over every pair i and j of legal origins and tests the implication whenever j.val equals i.val plus one.",
+      "scope_and_credit": "Hardin’s NAME supplies the adjacent trace restriction. The unique block-origin column follows from the source width of three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 normalization turns 512 into 4, the initial DATA value. The source sequence starts at one.",
+      "clause": "rational-normalization",
+      "conclusion": "The Lean rational value at each positive index is exactly the source normalization of the number of qualifying arrays.",
+      "definitions": "hardinA185858_a casts the natural cardinality to ℚ and divides by 128. The expression thus preserves the stated factor exactly.",
+      "dependencies": "This clause depends on hardinA185858_count and field division in ℚ. The closed form subsequently casts this value to ℝ.",
+      "hypotheses": "The constant 128 is nonzero in ℚ. Valid already determines the arrays contributing to the natural count.",
+      "nonvacuity": "The factor is applied to a concrete finite cardinality. At n = 1 the normalized count is positive.",
+      "quantifiers": "The auxiliary function is total on naturals. The source normalized count is used at every positive integer index.",
+      "scope_and_credit": "The factor 1/128 is part of Hardin’s NAME at source HTML line 131 and is used unchanged in both Barker formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is assigned zero directly by the constructor. Degree one is the first source coefficient and equals the normalized three-by-three count.",
+      "clause": "offset-and-series-coefficients",
+      "conclusion": "The constructor assigns precisely the coefficients of the sum over n ≥ 1 written in the frozen statement.",
+      "definitions": "A(x) is the ordinary formal power series over ℚ with coefficient a(n) at degree n ≥ 1 and zero at degree zero.",
+      "dependencies": "This uses PowerSeries.mk over ℚ and the normalized count function for each positive degree.",
+      "hypotheses": "The source OFFSET is 1,1 and fixes the first degree at one. The case split on degree zero supplies the required formal constant coefficient.",
+      "nonvacuity": "The first coefficient is 4 by the literal three-by-three count. Both the series and the source interpretation have a concrete positive-degree term.",
+      "quantifiers": "PowerSeries.mk supplies a coefficient for every natural degree, with degree zero separated from the positive source indices.",
+      "scope_and_credit": "The series convention combines OEIS OFFSET at line 184 with Barker’s G.f. line at 245 and its zero constant numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator has zero constant term. Its degree-one coefficient is 4 and multiplication by the inverse preserves that coefficient.",
+      "clause": "generating-function",
+      "conclusion": "The first conjunct asserts Barker’s displayed generating-function equality for the sequence of normalized literal counts.",
+      "definitions": "PowerSeries.X is x. The right side multiplies 2x(2+3x) by the formal inverse of 1−4x−9x².",
+      "dependencies": "The identity uses the defined count series and the Mathlib power-series operations over ℚ. The recurrence is absent from its premises.",
+      "hypotheses": "The coefficients lie in ℚ and the denominator has constant coefficient one, giving a unit and the intended formal quotient.",
+      "nonvacuity": "The normalized array count at n = 1 supplies the first coefficient 4. Formal invertibility follows from the constant coefficient one.",
+      "quantifiers": "The first conjunct is one equality of formal series. It gives the coefficient equality at every degree through equality in PowerSeries ℚ.",
+      "scope_and_credit": "This is the first line of Colin Barker’s dated block at OEIS HTML line 245. The first component of TrureTuring result proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index guard includes n = 1 and excludes n = 0. The first data value 4 is consistent with the n = 1 expression.",
+      "clause": "radical-closed-form",
+      "conclusion": "The two powers have respective bases 2−√13 and 2+√13 and multipliers −4+√13 and 4+√13. Their sum is divided by 3√13.",
+      "definitions": "The left side is the rational normalized count cast to ℝ. Real.sqrt 13 is the nonnegative real root and the powers have exponent n.",
+      "dependencies": "The clause uses hardinA185858_a, its rational-to-real cast and Mathlib real square root and powers. It imposes no recurrence hypothesis.",
+      "hypotheses": "The sole explicit index premise is 1 ≤ n. The real denominator 3√13 is positive, so ordinary division is well defined.",
+      "nonvacuity": "The domain contains n = 1, where the array count is 512 and the normalized value is 4. The positive-index implication applies there.",
+      "quantifiers": "The second conjunct universally quantifies over natural n with 1 ≤ n, exactly the positive integers in the frozen prose.",
+      "scope_and_credit": "This is the second formula in Colin Barker’s dated block at OEIS HTML line 247. The second component of TrureTuring result proves it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71c8e2ae859b4b76bbf956bd65c3504d9370d13175f69ad9cd2d533bea3dc1a7",
+  "repository": "lean4human/L4H-20261210-192448-6882-HardinA185858TraceArrayFormulas",
+  "reviewer_operation": "site-review-80djL0AFWVUOcNoO2-jxrippx_O6X09d3eSW9dyhtFk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A185858 NAME at line 131, DATA at line 148 and OFFSET at line 184 identify Hardin’s normalized count. Both mathematical obligations in Barker’s 17 April 2018 FORMULA block at lines 243–249 are present, including coefficient degree zero and every positive index. The empirical line at 241 with initial terms 4 and 22 describes the same sequence. The remaining links and example give context for the count.",
+  "source_digest": "15166009703d7937e69669e82a32ce42bfff189e10bca297c85d56f66fd1ab47",
+  "target_id": "proposition"
+}
