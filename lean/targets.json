@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192448-6882-HardinA185858TraceArrayFormulas",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $C_n$ count the binary arrays with $n+2$ rows and three columns in which any two horizontally or vertically adjacent contiguous $3\\times3$ subblocks have unequal ordinary traces. Each trace is the sum of the three main diagonal entries, taken in the integers. Put $a(n)=C_n/128$ and $A(x)=\\sum_{n\\ge1} a(n)x^n$ in $\\mathbb{Q}[[x]]$.\n\nProve Barker's two conjectured formulas\n$$\nA(x)=\\frac{2x(2+3x)}{1-4x-9x^2},\n$$\nand, for every $n\\ge 1$,\n$$\na(n)=\\frac{(2-\\sqrt{13})^n(-4+\\sqrt{13})+(2+\\sqrt{13})^n(4+\\sqrt{13})}{3\\sqrt{13}}.\n$$",
+          "title": "Hardin–Barker OEIS A185858 conjectures on binary array counts",
+          "value": "The two formulas determine the exact normalized number of arrays at every positive index, including the entire rational generating series and an explicit expression for each term."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $C_n$ 为具有 $n+2$ 行、三列的二元数组的个数，要求任意水平或竖直相邻的两个连续 $3\\times3$ 子块的通常迹互不相等。每个迹是主对角线上三个元素在整数中的和。令 $a(n)=C_n/128$，并在 $\\mathbb{Q}[[x]]$ 中定义 $A(x)=\\sum_{n\\ge1} a(n)x^n$。\n\n证明 Barker 提出的两条猜想公式\n$$\nA(x)=\\frac{2x(2+3x)}{1-4x-9x^2},\n$$\n以及对所有 $n\\ge 1$，\n$$\na(n)=\\frac{(2-\\sqrt{13})^n(-4+\\sqrt{13})+(2+\\sqrt{13})^n(4+\\sqrt{13})}{3\\sqrt{13}}.\n$$",
+          "title": "Hardin–Barker 的 OEIS A185858 二元数组计数猜想",
+          "value": "两条公式精确确定所有正整数下标处的归一化数组个数，给出完整的有理系数生成级数及每一项的显式表达式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "OEIS A185858, revision 9, FORMULA, both lines of the block “Conjectures from Colin Barker, Apr 17 2018”. NAME and OFFSET define the count and the positive indices.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin introduced the array-count sequence in 2011. Colin Barker stated both formulas on 17 April 2018. TrureTuring records the full formal proof in D5.S3.Combinatorics.TraceArrays.HardinA185858.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4, covering the rational formal generating series and the real radical formula at every positive index.",
+        "revision": "eb3d7886e9a392a8c017e1b346b17ecadcec7e6a",
+        "sha256": "15166009703d7937e69669e82a32ce42bfff189e10bca297c85d56f66fd1ab47"
+      },
+      "state": "preparing",
+      "target_digest": "64d86940dcb252dd9a566c7a3f9b221a6535576694f2819580a98ec377043f5c"
+    }
+  }
 }
