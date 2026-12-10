@@ -24,6 +24,30 @@
           "value": "两条公式精确确定所有正整数下标处的归一化数组个数，给出完整的有理系数生成级数及每一项的显式表达式。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the three-by-three array has one block and no neighbor pair. The series has zero constant coefficient, and the radical clause starts at n = 1.",
+        "correspondence": {
+          "conclusion": "The target conjoins the stated equality of formal series over ℚ and the stated radical equality over ℝ at every positive index.",
+          "correspondence": "The first target conjunct is the quotient by a unit formal series. The second has the same bases, weights, denominator and positive-index guard as the source closed form.",
+          "definitions": "The frozen README and Lean use finite binary matrices, ordinary main diagonal sums of contiguous blocks, successor-origin inequality and rational cardinality divided by 128.",
+          "hypotheses": "There are n+2 rows and three columns. Entries are zero or one and adjacent block traces differ under ordinary bounds. The closed form applies for n at least one.",
+          "reviewer": "site-review-80djL0AFWVUOcNoO2-jxrippx_O6X09d3eSW9dyhtFk",
+          "scope": "The target covers both formulas in Barker’s April 2018 block for Hardin’s exact width-three sequence. The empirical recurrence with the listed initial terms is an equivalent account of that sequence.",
+          "source_statement": "OEIS A185858 NAME defines the normalized count, OFFSET starts it at one, and the first and second lines of Barker’s dated FORMULA block state the two identities."
+        },
+        "dependencies": "The frozen target uses Mathlib, with neither sequence values nor a recurrence as premises. The separately fixed TrureTuring result provides both conjuncts for the solution citation.",
+        "domains": "The indices are natural numbers with source offset one, the arrays have entries in Fin 2 and traces in ℕ, the series lives in PowerSeries ℚ, and the radical identity lives in ℝ.",
+        "evidence": {
+          "audit_sha256": "5e0b5ca20d9b882dc88ae071d2acd411f8f7e63c91fdbdf89a01d7a327cd752a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71c8e2ae859b4b76bbf956bd65c3504d9370d13175f69ad9cd2d533bea3dc1a7"
+        },
+        "nonvacuity": "At n = 1 the qualifying arrays are all 512 binary three-by-three matrices, so a(1) is 4. At n = 2 the adjacent-trace requirement already rules out the all-zero matrix.",
+        "preparer": "site-publication-eb3d7886e9a392a8c017e1b346b17ecadcec7e6a",
+        "reviewer": "site-review-80djL0AFWVUOcNoO2-jxrippx_O6X09d3eSW9dyhtFk",
+        "source_sha256": "15166009703d7937e69669e82a32ce42bfff189e10bca297c85d56f66fd1ab47",
+        "target_digest": "64d86940dcb252dd9a566c7a3f9b221a6535576694f2819580a98ec377043f5c"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "eb3d7886e9a392a8c017e1b346b17ecadcec7e6a",
         "sha256": "15166009703d7937e69669e82a32ce42bfff189e10bca297c85d56f66fd1ab47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "64d86940dcb252dd9a566c7a3f9b221a6535576694f2819580a98ec377043f5c"
     }
   }
