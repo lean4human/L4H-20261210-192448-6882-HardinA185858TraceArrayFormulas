@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The entries are in $\\{0,1\\}$. Count each array by its entries at fixed positions within ordinary nonperiodic boundaries.",
+      "id": "literal-binary-arrays",
+      "lean_fragment": "noncomputable def hardinA185858_count (n : ℕ) : ℕ :=\n  Nat.card {B : Matrix (Fin (n + 2)) (Fin 3) (Fin 2) // hardinA185858_Valid n B}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $C_n$ count the binary arrays with $n+2$ rows and three columns in which any two horizontally or vertically adjacent contiguous $3\\times3$ subblocks have unequal ordinary traces. Each trace is the sum of the three main diagonal entries, taken in the integers.",
+      "id": "contiguous-block-trace",
+      "lean_fragment": "def hardinA185858_blockTrace (n : ℕ) (B : Matrix (Fin (n + 2)) (Fin 3) (Fin 2))\n    (i : Fin n) : ℕ :=\n  Matrix.trace\n    (Matrix.submatrix (fun r c => (B r c).val)\n      (fun r : Fin 3 => (⟨i.val + r.val, by omega⟩ : Fin (n + 2))) id)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two blocks are neighbors when their upper-left corners differ by one row in the same column or by one column in the same row. Three columns leave one column of $3\\times3$ block origins, so the condition compares consecutive row origins.",
+      "id": "adjacent-traces",
+      "lean_fragment": "def hardinA185858_Valid (n : ℕ) (B : Matrix (Fin (n + 2)) (Fin 3) (Fin 2)) : Prop :=\n  ∀ (i j : Fin n), j.val = i.val + 1 → hardinA185858_blockTrace n B i ≠ hardinA185858_blockTrace n B j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Divide $C_n$ by $128$ in $\\mathbb{Q}$",
+      "id": "rational-normalization",
+      "lean_fragment": "noncomputable def hardinA185858_a (n : ℕ) : ℚ := (hardinA185858_count n : ℚ) / 128",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Divide $C_n$ by $128$ in $\\mathbb{Q}$ and take the constant coefficient of $A(x)$ to be zero.",
+      "id": "offset-and-series-coefficients",
+      "lean_fragment": "noncomputable def hardinA185858_generatingSeries : PowerSeries ℚ :=\n  PowerSeries.mk (fun n => if n = 0 then 0 else hardinA185858_a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=\\frac{2x(2+3x)}{1-4x-9x^2},\n$$",
+      "id": "generating-function",
+      "lean_fragment": "  hardinA185858_generatingSeries =\n    (2 * PowerSeries.X * (2 + 3 * PowerSeries.X)) *\n      (1 - 4 * PowerSeries.X - 9 * PowerSeries.X ^ 2)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and, for every $n\\ge 1$,\n$$\na(n)=\\frac{(2-\\sqrt{13})^n(-4+\\sqrt{13})+(2+\\sqrt{13})^n(4+\\sqrt{13})}{3\\sqrt{13}}.\n$$",
+      "id": "radical-closed-form",
+      "lean_fragment": "  ∀ (n : ℕ), 1 ≤ n →\n    (hardinA185858_a n : ℝ) =\n      (((2 - Real.sqrt 13) ^ n * (-4 + Real.sqrt 13) +\n        (2 + Real.sqrt 13) ^ n * (4 + Real.sqrt 13)) / (3 * Real.sqrt 13))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb3d7886e9a392a8c017e1b346b17ecadcec7e6a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the rational formal generating series identity and the real closed form for every positive index, using the literal array count.",
+      "credit": "R. H. Hardin introduced OEIS A185858 in 2011 and Colin Barker conjectured both formulas on 17 April 2018. TrureTuring supplies the fixed Lean proof of their conjunction.",
+      "motivation": "The sequence counts binary arrays of width three whose successive three-by-three block traces differ. Barker’s formulas give the entire normalized count sequence.",
+      "statement": "For each integer $n\\ge 1$, let $C_n$ count the binary arrays with $n+2$ rows and three columns in which any two horizontally or vertically adjacent contiguous $3\\times3$ subblocks have unequal ordinary traces. Each trace is the sum of the three main diagonal entries, taken in the integers. Put $a(n)=C_n/128$ and $A(x)=\\sum_{n\\ge1} a(n)x^n$ in $\\mathbb{Q}[[x]]$.\n\nProve Barker's two conjectured formulas\n$$\nA(x)=\\frac{2x(2+3x)}{1-4x-9x^2},\n$$\nand, for every $n\\ge 1$,\n$$\na(n)=\\frac{(2-\\sqrt{13})^n(-4+\\sqrt{13})+(2+\\sqrt{13})^n(4+\\sqrt{13})}{3\\sqrt{13}}.\n$$",
+      "title": "Hardin–Barker OEIS A185858 conjectures on binary array counts"
+    },
+    "zh": {
+      "contribution": "Lean 目标直接定义按位置计数的数组，同时断言有理系数形式生成级数恒等式和每个正整数下标的实数根式闭式。",
+      "credit": "R. H. Hardin 于 2011 年定义 OEIS A185858。Colin Barker 于 2018 年 4 月 17 日提出两条公式。TrureTuring 的固定 Lean 声明证明二者的合取。",
+      "motivation": "这个数列计数相邻三乘三子块的迹互异的三列二元数组。Barker 的两条公式给出归一化计数的整条数列。",
+      "statement": "对每个整数 $n\\ge 1$，令 $C_n$ 为具有 $n+2$ 行、三列的二元数组的个数，要求任意水平或竖直相邻的两个连续 $3\\times3$ 子块的通常迹互不相等。每个迹是主对角线上三个元素在整数中的和。令 $a(n)=C_n/128$，并在 $\\mathbb{Q}[[x]]$ 中定义 $A(x)=\\sum_{n\\ge1} a(n)x^n$。\n\n证明 Barker 提出的两条猜想公式\n$$\nA(x)=\\frac{2x(2+3x)}{1-4x-9x^2},\n$$\n以及对所有 $n\\ge 1$，\n$$\na(n)=\\frac{(2-\\sqrt{13})^n(-4+\\sqrt{13})+(2+\\sqrt{13})^n(4+\\sqrt{13})}{3\\sqrt{13}}.\n$$",
+      "title": "Hardin–Barker 的 OEIS A185858 二元数组计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192448-6882-HardinA185858TraceArrayFormulas",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the three-by-three array has one block and no neighbor pair. The series has zero constant coefficient, and the radical clause starts at n = 1.",
+    "correspondence": {
+      "conclusion": "The target conjoins the stated equality of formal series over ℚ and the stated radical equality over ℝ at every positive index.",
+      "correspondence": "The first target conjunct is the quotient by a unit formal series. The second has the same bases, weights, denominator and positive-index guard as the source closed form.",
+      "definitions": "The frozen README and Lean use finite binary matrices, ordinary main diagonal sums of contiguous blocks, successor-origin inequality and rational cardinality divided by 128.",
+      "hypotheses": "There are n+2 rows and three columns. Entries are zero or one and adjacent block traces differ under ordinary bounds. The closed form applies for n at least one.",
+      "reviewer": "site-review-80djL0AFWVUOcNoO2-jxrippx_O6X09d3eSW9dyhtFk",
+      "scope": "The target covers both formulas in Barker’s April 2018 block for Hardin’s exact width-three sequence. The empirical recurrence with the listed initial terms is an equivalent account of that sequence.",
+      "source_statement": "OEIS A185858 NAME defines the normalized count, OFFSET starts it at one, and the first and second lines of Barker’s dated FORMULA block state the two identities."
+    },
+    "dependencies": "The frozen target uses Mathlib, with neither sequence values nor a recurrence as premises. The separately fixed TrureTuring result provides both conjuncts for the solution citation.",
+    "domains": "The indices are natural numbers with source offset one, the arrays have entries in Fin 2 and traces in ℕ, the series lives in PowerSeries ℚ, and the radical identity lives in ℝ.",
+    "nonvacuity": "At n = 1 the qualifying arrays are all 512 binary three-by-three matrices, so a(1) is 4. At n = 2 the adjacent-trace requirement already rules out the all-zero matrix.",
+    "preparer": "site-publication-eb3d7886e9a392a8c017e1b346b17ecadcec7e6a",
+    "reviewer": "site-review-80djL0AFWVUOcNoO2-jxrippx_O6X09d3eSW9dyhtFk",
+    "source_sha256": "15166009703d7937e69669e82a32ce42bfff189e10bca297c85d56f66fd1ab47",
+    "target_digest": "64d86940dcb252dd9a566c7a3f9b221a6535576694f2819580a98ec377043f5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A185858, revision 9, FORMULA, both lines of the block “Conjectures from Colin Barker, Apr 17 2018”. NAME and OFFSET define the count and the positive indices.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin introduced the array-count sequence in 2011. Colin Barker stated both formulas on 17 April 2018. TrureTuring records the full formal proof in D5.S3.Combinatorics.TraceArrays.HardinA185858.result at 5f1bb01d92f79c036c93b564d2a7931573620ef4, covering the rational formal generating series and the real radical formula at every positive index.",
+    "revision": "eb3d7886e9a392a8c017e1b346b17ecadcec7e6a",
+    "sha256": "15166009703d7937e69669e82a32ce42bfff189e10bca297c85d56f66fd1ab47"
+  },
+  "source_digest": "15166009703d7937e69669e82a32ce42bfff189e10bca297c85d56f66fd1ab47",
+  "sources": {
+    "README.md": {
+      "sha256": "15166009703d7937e69669e82a32ce42bfff189e10bca297c85d56f66fd1ab47"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hardinA185858_blockTrace (n : ℕ) (B : Matrix (Fin (n + 2)) (Fin 3) (Fin 2))\n    (i : Fin n) : ℕ :=\n  Matrix.trace\n    (Matrix.submatrix (fun r c => (B r c).val)\n      (fun r : Fin 3 => (⟨i.val + r.val, by omega⟩ : Fin (n + 2))) id)\n\ndef hardinA185858_Valid (n : ℕ) (B : Matrix (Fin (n + 2)) (Fin 3) (Fin 2)) : Prop :=\n  ∀ (i j : Fin n), j.val = i.val + 1 → hardinA185858_blockTrace n B i ≠ hardinA185858_blockTrace n B j\n\nnoncomputable def hardinA185858_count (n : ℕ) : ℕ :=\n  Nat.card {B : Matrix (Fin (n + 2)) (Fin 3) (Fin 2) // hardinA185858_Valid n B}\n\nnoncomputable def hardinA185858_a (n : ℕ) : ℚ := (hardinA185858_count n : ℚ) / 128\n\nnoncomputable def hardinA185858_generatingSeries : PowerSeries ℚ :=\n  PowerSeries.mk (fun n => if n = 0 then 0 else hardinA185858_a n)\n\ndef wishpool_target_prop : Prop :=\n  hardinA185858_generatingSeries =\n    (2 * PowerSeries.X * (2 + 3 * PowerSeries.X)) *\n      (1 - 4 * PowerSeries.X - 9 * PowerSeries.X ^ 2)⁻¹ ∧\n  ∀ (n : ℕ), 1 ≤ n →\n    (hardinA185858_a n : ℝ) =\n      (((2 - Real.sqrt 13) ^ n * (-4 + Real.sqrt 13) +\n        (2 + Real.sqrt 13) ^ n * (4 + Real.sqrt 13)) / (3 * Real.sqrt 13))\n",
+    "state": "preparing",
+    "target_digest": "64d86940dcb252dd9a566c7a3f9b221a6535576694f2819580a98ec377043f5c"
+  },
+  "target_id": "proposition"
+}
